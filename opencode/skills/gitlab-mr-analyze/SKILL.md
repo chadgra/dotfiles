@@ -7,6 +7,10 @@ description: Analyze a GitLab MR diff and walk through findings one issue at a t
 
 Walk through a GitLab MR diff issue by issue. Present one finding at a time. Wait for the reviewer's decision before continuing.
 
+These are reviewer actions: post, skip, edit. On the user's own MR, use
+`gitlab-mr-self-review` instead. It walks findings in the same one-at-a-time
+way, but the actions are fix, explain in code, explain in the MR, and reply.
+
 ## Prerequisites
 
 This skill expects the following to already be in context (from `gitlab-mr-fetch`):
@@ -16,6 +20,24 @@ This skill expects the following to already be in context (from `gitlab-mr-fetch
 - `BASE_SHA`, `HEAD_SHA`, `START_SHA`, `MR_IID`, `PROJECT_PATH`
 
 If any of these are missing, run `gitlab-mr-fetch` first.
+
+## Always re-fetch before the first issue
+
+Time passes between fetching an MR and walking its findings — the author
+pushes, rebases, or answers a comment in between. Re-run `gitlab-mr-fetch`
+(metadata, diff, discussions) before presenting Issue 1, then:
+
+- Compare the new `HEAD_SHA`/`BASE_SHA` against the ones in context. If either
+  moved, say so and name what changed in the diff, in one or two lines.
+- Use the refreshed SHAs for every position posted. Stale SHAs fail to post.
+- Drop findings the author already fixed.
+- Drop findings that duplicate an existing inline discussion, **including
+  resolved ones** — a resolved thread means it has already been raised and
+  answered. If the code still has the problem and the thread is resolved
+  anyway, that is worth one comment, but say the thread exists when presenting
+  it.
+- Recount every line number against the refreshed diff. A rebase shifts hunk
+  headers even when the change itself is untouched.
 
 ## Parsing line numbers from the diff
 
@@ -146,6 +168,6 @@ Skipped:        <M>
 Then ask:
 > "Would you like to submit an overall MR verdict? Options: approve, request changes, or leave as comment-only."
 
-- **Approve**: `glab mr approve <MR_IID>`
-- **Request changes**: Use the GitLab API — `POST /projects/:id/merge_requests/:iid/discussions` with `{ "body": "<overall feedback>" }` and no position object
+- **Approve**: `glab mr approve <MR_IID>`. MCP mode: `save_merge_request_review`, method `approve`, with `sha` set to `HEAD_SHA`, so a newer push is not approved unseen.
+- **Request changes**: Use the GitLab API — `POST /projects/:id/merge_requests/:iid/discussions` with `{ "body": "<overall feedback>" }` and no position object. MCP mode: method `create_note` with `resolvable: true`.
 - **Comment-only**: Tell the user: "Review complete — comments posted, no overall verdict submitted."
