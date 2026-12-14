@@ -155,7 +155,8 @@ gg()
 # Setting up fd
 alias fd=fdfind
 
-. "$HOME/.atuin/bin/env"
+# atuin's install script creates this; absent when atuin comes from Homebrew
+[[ -f "$HOME/.atuin/bin/env" ]] && . "$HOME/.atuin/bin/env"
 
 eval "$(zoxide init zsh)"
 
