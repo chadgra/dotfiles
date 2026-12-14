@@ -109,6 +109,9 @@ if [ -f "$ZDOTDIR/.zsh_sensitive_values" ]; then
     source $ZDOTDIR/.zsh_sensitive_values
 fi
 
+# Build-box shortcuts on the Macs
+[[ $OSTYPE == darwin* && -f $ZDOTDIR/build.zsh ]] && source $ZDOTDIR/build.zsh
+
 # Setting up pyenv, if present
 if [ -d "$HOME/.pyenv" ]; then
     export PYENV_ROOT="$HOME/.pyenv"
@@ -155,10 +158,11 @@ gg()
 # atuin's Linux installer puts it here; Homebrew's atuin is already on PATH
 [[ -d "$HOME/.atuin/bin" ]] && export PATH="$HOME/.atuin/bin:$PATH"
 
+# Setting up zoxide
 eval "$(zoxide init zsh)"
 
+# Setting up atuin
 eval "$(atuin init zsh --disable-up-arrow)"
-
 
 # Setting up bun (global installs like `bun install -g` land in ~/.bun/bin)
 if [[ -d "$HOME/.bun" ]]; then
@@ -176,4 +180,3 @@ _reset_mouse_modes() {
 }
 autoload -Uz add-zsh-hook
 add-zsh-hook precmd _reset_mouse_modes
-

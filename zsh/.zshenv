@@ -3,3 +3,6 @@
 
 # opencode
 export PATH=$HOME/.opencode/bin:$PATH
+
+export MOSH_SERVER_NETWORK_TMOUT=86400
+
