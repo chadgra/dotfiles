@@ -170,3 +170,13 @@ if [[ "$(uname)" == "Darwin" ]]; then
     [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 fi
 
+# A dropped ssh session (e.g. remote tmux with `mouse on`) can leave the terminal
+# in mouse-reporting mode, so wheel/clicks type junk like `64;57;58M` at the prompt.
+# Disable mouse tracking (1000/1002/1003), its encodings (1006/1015) and focus
+# events (1004) before every prompt; nothing at a shell prompt needs them.
+_reset_mouse_modes() {
+    print -n '\e[?1000l\e[?1002l\e[?1003l\e[?1006l\e[?1015l\e[?1004l'
+}
+autoload -Uz add-zsh-hook
+add-zsh-hook precmd _reset_mouse_modes
+
