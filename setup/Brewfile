@@ -1,0 +1,41 @@
+# Installed by setup/macos.sh via `brew bundle install --no-upgrade`.
+# The Linux equivalents live in setup/linux.sh.
+
+tap "can1357/tap"
+tap "oven-sh/bun"
+
+# Configs in this repo depend on these
+brew "stow"            # links this repo into ~/.config
+brew "tmux"
+brew "neovim"
+brew "ripgrep"         # LazyVim search
+brew "fd"              # LazyVim file finder
+brew "fzf"             # tmux-fzf, tmux-fzf-url
+brew "lazygit"         # `gg` in zsh, LazyVim
+brew "git-delta"       # git and lazygit pager
+brew "zoxide"
+brew "atuin"
+brew "pyenv"
+brew "pyenv-virtualenv"
+brew "rust"            # builds tmux-thumbs; LazyVim rust extra
+brew "node"            # Copilot and Mason tools in LazyVim
+brew "tree-sitter-cli" # nvim-treesitter compiles parsers with it
+brew "glab"            # opencode GitLab MR skills
+brew "gh"
+brew "opencode"
+brew "can1357/tap/omp"
+brew "tailscale"
+cask "kitty"
+cask "font-ubuntu-sans-mono"         # font_family in kitty.conf
+cask "font-jetbrains-mono-nerd-font" # Nerd Font icons in tmux/nvim
+cask "alfred"
+
+# Other tools from shell history
+brew "bat"
+brew "mosh"
+brew "wget"
+brew "uv"
+brew "p7zip"
+brew "picocom"
+brew "tio"
+brew "oven-sh/bun/bun"

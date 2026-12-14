@@ -152,19 +152,16 @@ gg()
     fi
 }
 
-# Setting up fd
-alias fd=fdfind
-
-# atuin's install script creates this; absent when atuin comes from Homebrew
-[[ -f "$HOME/.atuin/bin/env" ]] && . "$HOME/.atuin/bin/env"
+# atuin's Linux installer puts it here; Homebrew's atuin is already on PATH
+[[ -d "$HOME/.atuin/bin" ]] && export PATH="$HOME/.atuin/bin:$PATH"
 
 eval "$(zoxide init zsh)"
 
 eval "$(atuin init zsh --disable-up-arrow)"
 
 
-# Setting up bun
-if [[ "$(uname)" == "Darwin" ]]; then
+# Setting up bun (global installs like `bun install -g` land in ~/.bun/bin)
+if [[ -d "$HOME/.bun" ]]; then
     export BUN_INSTALL="$HOME/.bun"
     export PATH="$BUN_INSTALL/bin:$PATH"
     [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
